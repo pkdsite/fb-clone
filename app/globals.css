@@ -1,26 +1,202 @@
-@import "tailwindcss";
+body {
+  margin: 0;
+  background-color: #f0f2f5;
+  font-family: Helvetica, Arial, sans-serif;
+}
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --top-offset: 20px; /* matches container padding in page.tsx */
+  --header-height: 56px; /* adjust if you change header sizing */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Make sizing predictable for elements with fixed heights */
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.post {
+  background: white;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.post strong {
+  font-size: 14px;
+}
+
+.post p {
+  font-size: 15px;
+  margin: 8px 0;
+}
+
+.like-btn {
+  background: transparent;
+  border: none;
+  color: #1877f2;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.like-btn:hover {
+  text-decoration: underline;
+}
+
+.post-form {
+  background: white;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  position: -webkit-sticky;
+  position: sticky;
+  top: calc(var(--top-offset) + var(--header-height) + 12px);
+  z-index: 18;
+}
+
+.post-form textarea {
+  width: 97%;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  padding: 8px;
+  resize: none;
+}
+
+.post-form button {
+  background-color: #1877f2;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  margin-top: 6px;
+  cursor: pointer;
+}
+
+.post-form button:hover {
+  background-color: #166fe5;
+}
+
+.header {
+  background: #1877f2;
+  color: white;
+  padding: 12px;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 0;
+  border-radius: 8px;
+  position: -webkit-sticky;
+  position: sticky;
+  top: var(--top-offset);
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 30;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background-color: #f0f2f5;
+  font-family: Helvetica, Arial, sans-serif;
+}
+
+:root {
+  --top-offset: 20px; /* matches container padding in page.tsx */
+  --header-height: 56px; /* adjust if you change header sizing */
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.post {
+  background: white;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.post strong {
+  font-size: 14px;
+}
+
+.post p {
+  font-size: 15px;
+  margin: 8px 0;
+}
+
+.like-btn {
+  background: transparent;
+  border: none;
+  color: #1877f2;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.like-btn:hover {
+  text-decoration: underline;
+}
+
+.post-form {
+  background: white;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  position: -webkit-sticky;
+  position: sticky;
+  top: calc(var(--top-offset) + var(--header-height) + 8px);
+  z-index: 15;
+}
+
+.post-form textarea {
+  width: 97%;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  padding: 8px;
+  resize: none;
+}
+
+.post-form button {
+  background-color: #1877f2;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  margin-top: 6px;
+  cursor: pointer;
+}
+
+.post-form button:hover {
+  background-color: #166fe5;
+}
+
+.header {
+  background: #1877f2;
+  color: white;
+  padding: 12px;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  position: -webkit-sticky;
+  position: sticky;
+  top: var(--top-offset);
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
 }
